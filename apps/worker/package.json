@@ -1,0 +1,9 @@
+{
+  "name": "@ingest-pipeline/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --import tsx src/runner.ts",
+    "validate-config": "node --import tsx src/index.ts"
+  }
+}

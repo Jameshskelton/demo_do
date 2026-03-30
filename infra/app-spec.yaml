@@ -1,0 +1,122 @@
+name: mvp-control
+region: nyc
+
+services:
+  - name: api
+    environment_slug: node-js
+    source_dir: /
+    github:
+      branch: main
+      deploy_on_push: false
+      repo: REPLACE_WITH_YOUR_REPO
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    run_command: npm run start:api
+    http_port: 3000
+    envs:
+      - key: ALLOWED_CONTENT_TYPES
+        scope: RUN_TIME
+        value: text/plain,text/markdown,text/csv,application/json
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_BUCKET
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_REGION
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_ENDPOINT
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_ACCESS_KEY_ID
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: SPACES_SECRET_ACCESS_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: FUNCTIONS_API_BASE_URL
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: FUNCTIONS_API_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: FUNCTIONS_ACTION_NAME
+        scope: RUN_TIME
+        value: pipeline/process-object
+      - key: GRADIENT_MODEL_ID
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: MAX_UPLOAD_BYTES
+        scope: RUN_TIME
+        value: "5242880"
+      - key: RESULT_BUCKET
+        scope: RUN_TIME
+        value: REPLACE_ME
+
+workers:
+  - name: spaces-poller
+    environment_slug: node-js
+    source_dir: /
+    github:
+      branch: main
+      deploy_on_push: false
+      repo: REPLACE_WITH_YOUR_REPO
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    run_command: npm run start:worker
+    envs:
+      - key: ALLOWED_CONTENT_TYPES
+        scope: RUN_TIME
+        value: text/plain,text/markdown,text/csv,application/json
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_BUCKET
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_REGION
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_ENDPOINT
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: SPACES_ACCESS_KEY_ID
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: SPACES_SECRET_ACCESS_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: FUNCTIONS_API_BASE_URL
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: FUNCTIONS_API_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+        value: REPLACE_ME
+      - key: FUNCTIONS_ACTION_NAME
+        scope: RUN_TIME
+        value: pipeline/process-object
+      - key: GRADIENT_MODEL_ID
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: RESULT_BUCKET
+        scope: RUN_TIME
+        value: REPLACE_ME
+      - key: MAX_RETRY_ATTEMPTS
+        scope: RUN_TIME
+        value: "3"
+      - key: POLL_PREFIX
+        scope: RUN_TIME
+        value: incoming/
+      - key: POLL_INTERVAL_MS
+        scope: RUN_TIME
+        value: "30000"
+      - key: RECONCILE_BATCH_SIZE
+        scope: RUN_TIME
+        value: "25"

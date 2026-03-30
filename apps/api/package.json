@@ -1,0 +1,8 @@
+{
+  "name": "@ingest-pipeline/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate-config": "node --import tsx src/index.ts"
+  }
+}

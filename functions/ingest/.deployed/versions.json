@@ -1,0 +1,18 @@
+[
+  {
+    "apihost": "https://faas-nyc1-2ef2e6cc.doserverless.co",
+    "namespace": "fn-30c6721b-6c0e-4419-8ab1-b8c9bf51cdf1",
+    "packageVersions": {
+      "pipeline": {
+        "version": "0.0.4",
+        "digest": "90912124330f77b91c008a3d628c4cfd5643931f81ad083739265c3c320ef185"
+      }
+    },
+    "actionVersions": {
+      "pipeline/process-object": {
+        "version": "0.0.4",
+        "digest": "ea1de7e8d1eea84dad56ec379e101f0f4aa573a099b34f478c4f77b9b793e4a6"
+      }
+    }
+  }
+]

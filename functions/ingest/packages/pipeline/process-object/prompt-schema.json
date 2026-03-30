@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured Summary Prompt Payload",
+  "type": "object",
+  "required": [
+    "task",
+    "schema_version",
+    "source",
+    "document",
+    "output_schema"
+  ],
+  "properties": {
+    "task": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object"
+    },
+    "document": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    }
+  }
+}
+

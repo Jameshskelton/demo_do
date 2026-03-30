@@ -1,0 +1,18 @@
+environment:
+  SPACES_BUCKET: "${SPACES_BUCKET}"
+  SPACES_REGION: "${SPACES_REGION}"
+  SPACES_ENDPOINT: "${SPACES_ENDPOINT}"
+  SPACES_ACCESS_KEY_ID: "${SPACES_ACCESS_KEY_ID}"
+  SPACES_SECRET_ACCESS_KEY: "${SPACES_SECRET_ACCESS_KEY}"
+  MODEL_ACCESS_KEY: "${MODEL_ACCESS_KEY}"
+  GRADIENT_MODEL_ID: "${GRADIENT_MODEL_ID}"
+  RESULT_BUCKET: "${RESULT_BUCKET}"
+packages:
+  - name: pipeline
+    functions:
+      - name: process-object
+        runtime: nodejs:22
+        web: false
+        limits:
+          timeout: 300000
+          memory: 512

@@ -1,0 +1,44 @@
+{
+  "Rules": [
+    {
+      "ID": "abort-incomplete-multipart",
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      },
+      "Filter": {
+        "Prefix": ""
+      }
+    },
+    {
+      "ID": "expire-incoming-after-14-days",
+      "Status": "Enabled",
+      "Expiration": {
+        "Days": 14
+      },
+      "Filter": {
+        "Prefix": "incoming/"
+      }
+    },
+    {
+      "ID": "expire-failed-after-30-days",
+      "Status": "Enabled",
+      "Expiration": {
+        "Days": 30
+      },
+      "Filter": {
+        "Prefix": "failed/"
+      }
+    },
+    {
+      "ID": "expire-results-after-90-days",
+      "Status": "Enabled",
+      "Expiration": {
+        "Days": 90
+      },
+      "Filter": {
+        "Prefix": "results/"
+      }
+    }
+  ]
+}

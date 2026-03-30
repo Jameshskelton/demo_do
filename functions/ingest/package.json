@@ -1,0 +1,8 @@
+{
+  "name": "@ingest-pipeline/functions-ingest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate-config": "node scripts/validate-config.mjs"
+  }
+}

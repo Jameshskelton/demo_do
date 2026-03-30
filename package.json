@@ -1,0 +1,39 @@
+{
+  "name": "document-ingest-pipeline",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "validate:foundation": "node --import tsx scripts/validate-foundation.ts",
+    "validate:api-config": "node --import tsx apps/api/src/index.ts",
+    "validate:worker-config": "node --import tsx apps/worker/src/index.ts",
+    "validate:function-config": "node functions/ingest/scripts/validate-config.mjs",
+    "migrate:db": "node --import tsx scripts/run-migrations.ts",
+    "verify:db-layer": "node --import tsx scripts/verify-db-layer.ts",
+    "start:api": "node --import tsx apps/api/src/server.ts",
+    "start:worker": "node --import tsx apps/worker/src/runner.ts",
+    "smoke:test": "node --import tsx scripts/smoke-test.ts",
+    "verify:upload-flow": "node --import tsx scripts/verify-upload-flow.ts",
+    "verify:function-stub": "node --import tsx scripts/verify-gradient-integration.ts",
+    "verify:gradient-integration": "node --import tsx scripts/verify-gradient-integration.ts",
+    "verify:job-status-flow": "node --import tsx scripts/verify-gradient-integration.ts",
+    "verify:reliability": "node --import tsx scripts/verify-reliability.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.901.0",
+    "@aws-sdk/s3-request-presigner": "^3.901.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "@types/pg": "^8.15.5",
+    "dotenv": "^17.2.3",
+    "pg-mem": "^3.0.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "zod": "^3.25.76"
+  }
+}

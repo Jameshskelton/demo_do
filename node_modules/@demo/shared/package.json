@@ -1,0 +1,5 @@
+{
+  "name": "@ingest-pipeline/shared",
+  "private": true,
+  "type": "module"
+}
